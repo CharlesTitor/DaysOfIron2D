@@ -24,4 +24,18 @@ public class CanvasController : MonoBehaviour
             _hotbarPanel.SetActive(false);
         }
     }
+
+    public void OpenInventory()
+    {
+        _inventoryCanvas.SetActive(true);
+        _hotbarPanel.SetActive(false);
+    }
+
+
+    public void CloseInventory()
+    {
+        _inventoryCanvas.SetActive(false);
+        _hotbarPanel.SetActive(true);
+    }
+
 }

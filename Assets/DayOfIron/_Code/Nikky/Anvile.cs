@@ -16,6 +16,8 @@ public class Anvile : MonoBehaviour, IInteractable
     private Coroutine _messageCoroutine;
     [SerializeField] private int _sceneToLoad = 3;
 
+    [SerializeField] private int _necessaryQuestIronQuantity;
+
 
     public bool CanInteract(IInteractor interactor)
     {
@@ -33,7 +35,7 @@ public class Anvile : MonoBehaviour, IInteractable
         int ironQuantity= InventoryManager.Instance.GetQuantity(_ironItemData);
         int brokenBombQuantity= InventoryManager.Instance.GetQuantity(_brokenBombItemData);
 
-        int missingIron=3-ironQuantity;
+        int missingIron=_necessaryQuestIronQuantity-ironQuantity;
         string upperNumbers;
         switch (missingIron)
         {
@@ -69,7 +71,7 @@ public class Anvile : MonoBehaviour, IInteractable
             return;
         }
 
-        InventoryManager.Instance.RemoveItem(_ironItemData, 3);
+        InventoryManager.Instance.RemoveItem(_ironItemData, _necessaryQuestIronQuantity);
         InventoryManager.Instance.RemoveItem(_brokenBombItemData, 1);
 
         InventoryManager.Instance.AddItem(_repairedBombItemData, 1);

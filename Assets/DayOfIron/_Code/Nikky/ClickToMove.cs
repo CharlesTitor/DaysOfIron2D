@@ -120,6 +120,8 @@ public class ClickToMove : MonoBehaviour, IInteractor
 
     private void ClickInteract(InputAction.CallbackContext context)
     {
+        if (IsPointerOverUI()) { return; }
+
         Vector3 mouseWorldPosition = GetMouseWorldPosition();
 
         Collider2D hitCollider = Physics2D.OverlapPoint(

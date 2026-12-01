@@ -34,16 +34,32 @@ public class Anvile : MonoBehaviour, IInteractable
         int brokenBombQuantity= InventoryManager.Instance.GetQuantity(_brokenBombItemData);
 
         int missingIron=3-ironQuantity;
+        string upperNumbers;
+        switch (missingIron)
+        {
+            case 1:
+                upperNumbers = "¹";
+                break;
+            case 2:
+                upperNumbers = "²";
+                break;
+            case 3:
+                upperNumbers = "³";
+                break;
+            default:
+                upperNumbers = "1";
+                break;
+        }
 
         if (missingIron>0 || brokenBombQuantity<1)
         {
             if (missingIron>0 && brokenBombQuantity<1)
             {
-                ShowMessage("Te falta "+missingIron+" iron y necesitas una bomba rota");
+                ShowMessage("Te falta "+upperNumbers+" iron y necesitas una bomba rota");
             }
             else if (missingIron>0)
             {
-                ShowMessage("Te falta "+missingIron+" iron");
+                ShowMessage("Te falta "+upperNumbers+" iron");
             }
             else
             {

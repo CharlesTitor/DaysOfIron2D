@@ -15,6 +15,8 @@ public class Health : MonoBehaviour, IDamageable
     private float _timer=0;
     private float _fadeoutDuration = 0.5f;
 
+    [SerializeField] private StatusPanel _statusPanel;
+
 
     //[SerializeField] private Image _mask;
 
@@ -23,6 +25,7 @@ public class Health : MonoBehaviour, IDamageable
     {
         _currentHealth = _maxHealth;
         _image = GetComponent<Image>();
+        if (_statusPanel) { _statusPanel.SetHealth(_currentHealth, _maxHealth); }
     }
 
     void Update()
@@ -47,6 +50,11 @@ public class Health : MonoBehaviour, IDamageable
         _currentHealth -= damage;
         //_mask.fillAmount = _currentHealth / _maxHealth;
         _image.color = Color.red;
+
+        if (_statusPanel != null)
+        {
+            _statusPanel.SetHealth(_currentHealth, _maxHealth);
+        }
 
         if (_currentHealth < 0f)
         {

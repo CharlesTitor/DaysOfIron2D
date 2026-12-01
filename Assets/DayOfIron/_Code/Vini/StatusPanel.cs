@@ -22,11 +22,11 @@ public class StatusPanel : MonoBehaviour
     public void SetHealth(float health, float maxHealth)
     {
         this.healthLabel.text = $"{Mathf.RoundToInt(health)} / {Mathf.RoundToInt(maxHealth)}";
-        float percentage = health / maxHealth;
+        float percentage = health / maxHealth * 100f;
 
         this.healthSlider.value = percentage;
 
-        if (percentage < 0.33f)
+        if (percentage < 0.30f)
         {
             this.healthSliderBar.color = Color.red;
         }
